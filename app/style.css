@@ -232,11 +232,30 @@ a {
   border-color: #3b4b5c;
 }
 
+.chip-count {
+  margin-left: 3px;
+  color: var(--dim);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed="true"] .chip-count {
+  color: rgba(11, 15, 20, 0.62);
+}
+
 .chip[aria-pressed="true"] {
   color: var(--ink);
   background: var(--lime);
   border-color: var(--lime);
   font-weight: 650;
+}
+
+/* The chips wrap on a wide screen and scroll in one row on a phone. */
+@media (min-width: 641px) {
+  .chipset {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 
 /* ---------- count line ---------- */
@@ -267,10 +286,16 @@ a {
   padding-bottom: 8px;
 }
 
+.grid.detail {
+  display: block;
+  max-width: 720px;
+}
+
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 10px;
   padding: 15px 16px 13px;
   background: linear-gradient(170deg, var(--panel-up), var(--panel) 60%);
@@ -388,7 +413,7 @@ a {
 
 .card-foot {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
   margin-top: auto;
@@ -400,12 +425,25 @@ a {
 
 .checked {
   display: block;
-  line-height: 1.35;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.45;
 }
 
 .checked b {
   color: #c3ccd6;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.checked .src {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 11.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .visit {
@@ -447,14 +485,16 @@ a {
 }
 
 .reset {
-  min-height: 40px;
-  padding: 0 16px;
+  display: inline-block;
+  padding: 9px 16px;
+  line-height: 22px;
   color: var(--ink);
   background: var(--lime);
   border: 0;
   border-radius: 9px;
   font: inherit;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -611,15 +651,17 @@ a {
   }
 
   .chipset-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: auto;
+    padding-right: 10px;
+    background: var(--ink);
+    font-size: 10px;
   }
 
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .card {
