@@ -1,4 +1,9 @@
-# DEALFALL
+# Snowdeth/dealfall
+
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+
+![rank](https://make.fun/badge/black-friday-deal-finder-01/Snowdeth/dealfall/rank.svg)
+![reward](https://make.fun/badge/black-friday-deal-finder-01/Snowdeth/dealfall/reward.svg)
 
 A static Black Friday deal board. Every deal shows the product, the store, the sale price, the usual price the
 source printed, the discount worked out from those two numbers, a link out to the store, and the minute the
@@ -81,3 +86,7 @@ Screenshots are the site's own renders, listed in `shots.json` with the route an
 ## License
 
 MIT, see `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/bounty/black-friday-deal-finder-01)</sub>
