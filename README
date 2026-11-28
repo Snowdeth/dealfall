@@ -1,0 +1,83 @@
+# DEALFALL
+
+A static Black Friday deal board. Every deal shows the product, the store, the sale price, the usual price the
+source printed, the discount worked out from those two numbers, a link out to the store, and the minute the
+price was read. Each card also carries a verdict — new low, strong price, routine, or inflated — with one line
+of evidence saying what the prices show.
+
+No framework, no build step, no network at runtime. Open `app/index.html` from any static file server and it
+works on a desktop and on a phone.
+
+## Run it
+
+```sh
+node serve.ts          # app/ on http://localhost:8080
+node serve.ts --port 4000
+```
+
+Or serve `app/` with anything else that speaks HTTP. The page is ES modules, so it needs `http://`, not
+`file://`.
+
+## What is where
+
+| Path | Job |
+| --- | --- |
+| `app/index.html` | The page: masthead, sticky search and filter board, the grid mount, the empty state, the sources footer. |
+| `app/style.css` | The whole look: ink-and-bone palette, verdict colours, card grid, phone layout. |
+| `app/deals.js` | The 42 deals and nothing else. |
+| `app/deals-view.js` | Formatting and markup: money, check times, the discount, one card, one deal sheet, the not-found page. |
+| `app/app.js` | State and wiring: search, chips, sort, count line, empty state, hash routing. |
+| `serve.ts` | A small static server for looking at the site. |
+| `main.ts` | The hand-in: copies `app/` and `screenshots/` to the output folder and writes `dossier.json`. |
+| `vendor/makefun-frontend.ts` | The kit's dossier library, unchanged. |
+
+## The data
+
+Forty-two deals across twenty categories and twelve stores. Every pair of prices was read on **28 November
+2026**, from one of:
+
+- live product pages at Best Buy and HOKA, which print a sale price and a "comp. value" or "original price";
+- items in the DealNews Black Friday feed that state both the sale price and the was price;
+- TheBlackFriday.com's store ad scans.
+
+`app/deals.js` records which one, with the minute it was read. Where a source stated only "$X off" and a sale
+price, the usual price is that sum, and the file header says so. Nothing here is estimated: a deal whose prices
+could not be read (Lowe's and Home Depot render theirs with JavaScript) was left out rather than guessed at.
+
+The discount is never stored. `cutPercent` in `app/deals-view.js` divides the two prices, and the saving on a
+deal page is the difference.
+
+### Verdicts
+
+| Verdict | Means |
+| --- | --- |
+| `new-low` | A genuine low, or a cut this deep that does not rest on a soft reference price. |
+| `strong` | A solid cut, roughly 30–70%, with a reference price that holds up. |
+| `routine` | A standing sale of 25–33% that is not special. |
+| `inflated` | A big percentage resting on a reference price the product does not really carry. |
+
+## Using the board
+
+- The search box matches product, store, category and the evidence line.
+- Chip rows filter by discount band, category and store; each chip carries its count. Click a chosen chip again
+  to drop it.
+- Sort by biggest cut, newest check, or lowest price.
+- A card title opens `#/deal/<id>`, the deal's own page with its saving, check time, source and store link. The
+  browser's back button returns to the board with its filters intact.
+
+## Hand in
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+That writes `out/app/`, `out/screenshots/` and `out/dossier.json`. The program refuses to run without
+`app/index.html` and warns if `screenshots/` does not hold three or four images, which is what the gate takes.
+`vendor/makefun-frontend.ts` must stay byte for byte as shipped: the scorer compares the dossier against its own
+copy of the library.
+
+Screenshots are the site's own renders, listed in `shots.json` with the route and viewport each was taken at.
+
+## License
+
+MIT, see `LICENSE`.

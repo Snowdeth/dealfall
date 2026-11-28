@@ -660,6 +660,12 @@ a {
     font-size: 10px;
   }
 
+  /* A row of chips runs off the edge on a phone: fade the last one so it reads as scrollable, not cut. */
+  .chipset {
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }

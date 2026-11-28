@@ -1,0 +1,26 @@
+[
+  {
+    "file": "1-board.jpg",
+    "path": "#/",
+    "viewport": { "width": 1280, "height": 900 },
+    "note": "The whole board on a desktop: 42 deals, every filter row, the count line and the first cards."
+  },
+  {
+    "file": "2-search.jpg",
+    "path": "#/",
+    "viewport": { "width": 1280, "height": 800 },
+    "note": "Search for 'best buy' with the 50% and up chip pressed: 9 of 42 deals, count line and cards follow the filters."
+  },
+  {
+    "file": "3-deal.jpg",
+    "path": "#/deal/sony-wh1000xm5",
+    "viewport": { "width": 1280, "height": 800 },
+    "note": "One deal at its own hash route: verdict, evidence, sale and usual price, saving, check time, source and store link."
+  },
+  {
+    "file": "4-phone.jpg",
+    "path": "#/",
+    "viewport": { "width": 390, "height": 844 },
+    "note": "The board at a phone's size: sticky search, sort, scrolling chip rows and one full card."
+  }
+]
